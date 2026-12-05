@@ -2,7 +2,7 @@
 // 1. SUPABASE CLOUD CONFIGURATION
 // ==========================================
 const SUPABASE_URL = 'https://sjgsrbwpwaexkipeiiyx.supabase.co';
-const SUPABASE_KEY = 'YOUR_PUBLISHABLE_KEY_HERE'; // Paste your sb_publishable_... key
+const SUPABASE_KEY = 'sb_publishable_x8pJnGq8YB-AGED008Ir5g_7qY03mUn';
 
 const STORAGE_KEY = 'tmn_uber_fleet_logs_v1';
 const DRIVERS_KEY = 'tmn_fleet_drivers_v1';
@@ -132,7 +132,7 @@ function getDefaultBurnRateForModel(modelName) {
     m.includes('i10') ||
     m.includes('vitz')
   ) {
-    return 0.25; // ~25% of gross fares for economical compact cars
+    return 0.25;
   }
   if (
     m.includes('polo') ||
@@ -289,13 +289,11 @@ function estimateFuelForCar(allLogs, carReg) {
     totalPetrol += Number(l.petrol_cost || 0);
   });
 
-  // Use empirical spend/earnings ratio once enough shifts are logged on this car
   const burnRate =
     totalGross > 1500 && totalPetrol > 0
       ? Math.min(Math.max(totalPetrol / totalGross, 0.14), 0.55)
       : car.baseBurnRate;
 
-  // Replay shifts from oldest to newest so fuel adds and burns happen in order
   const chronological = [...carLogs].reverse();
   let remainingZar = 0;
 
